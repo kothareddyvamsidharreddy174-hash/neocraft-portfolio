@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Collection Portfolio | Neocraft</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-stone-950 text-stone-100 font-sans selection:bg-amber-500 selection:text-stone-950" x-data="{ open: false, navOpen: false, imgSrc: '', title: '', meta: '' }">
+
+    <nav class="border-b border-stone-900 bg-stone-950/80 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-6 py-4 flex items-center justify-between">
+        <a href="index.html" class="text-xl font-bold tracking-widest text-amber-500 font-serif">NEOCRAFT</a>
+        <div class="hidden md:flex items-center space-x-6 text-xs tracking-widest uppercase font-medium">
+            <a href="index.html" class="text-stone-400 hover:text-amber-400 transition-colors">Home</a>
+            <a href="portfolio.html" class="text-amber-500 transition-colors">Portfolio</a>
+            <a href="about.html" class="text-stone-400 hover:text-amber-400 transition-colors">Artists</a>
+            <a href="contact.html" class="text-stone-400 hover:text-amber-400 transition-colors">Inquiry</a>
+        </div>
+        <button @click="navOpen = !navOpen" class="md:hidden inline-flex items-center justify-center rounded-md border border-stone-800 bg-stone-900 px-3 py-2 text-sm text-stone-200 hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500" aria-label="Toggle navigation">
+            <span x-text="navOpen ? 'Close' : 'Menu'"></span>
+        </button>
+    </nav>
+    <div x-show="navOpen" x-transition class="md:hidden bg-stone-950 border-b border-stone-900 px-4 py-4 space-y-4 text-sm uppercase tracking-widest font-medium" @click.away="navOpen = false">
+        <a href="index.html" class="block text-stone-400 hover:text-amber-400 transition-colors">Home</a>
+        <a href="portfolio.html" class="block text-amber-500 transition-colors">Portfolio</a>
+        <a href="about.html" class="block text-stone-400 hover:text-amber-400 transition-colors">Artists</a>
+        <a href="contact.html" class="block text-stone-400 hover:text-amber-400 transition-colors">Inquiry</a>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div class="mb-12">
+            <p class="text-xs uppercase tracking-widest text-amber-500 mb-2">Studio Masterworks</p>
+            <h2 class="text-4xl font-light font-serif">The Sculpture Collection</h2>
+            <p class="text-stone-400 text-sm mt-2">Click any masterpiece card to launch the high-resolution lightbox view matrix.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div class="group cursor-pointer bg-stone-900 border border-stone-900 overflow-hidden shadow-lg rounded-xl" 
+                 @click="open = true; imgSrc = 'https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&w=800&q=80'; title = 'The Fragmented Sovereign'; meta = 'Material: Carrara Marble | Dimensions: 180cm x 90cm x 60cm | Artist: K. Vamsidhar'">
+                <div class="aspect-square bg-stone-800 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&w=600&q=80" alt="Sovereign" loading="lazy" class="w-full h-full object-cover group-hover:scale-102 transition duration-500">
+                </div>
+                <div class="p-5">
+                    <span class="text-[10px] uppercase tracking-widest text-amber-500 font-mono">Marble Structure</span>
+                    <h3 class="font-serif text-lg text-stone-100 mt-1">The Fragmented Sovereign</h3>
+                    <p class="text-xs text-stone-400 mt-1">180cm x 90cm</p>
+                 </div>
+            </div>
+
+            <div class="group cursor-pointer bg-stone-900 border border-stone-900 overflow-hidden shadow-lg rounded-xs" 
+                 @click="open = true; imgSrc = 'https://images.unsplash.com/photo-1533158326339-7f3cf2404354?auto=format&fit=crop&w=800&q=80'; title = 'Ethereal Equilibrium'; meta = 'Material: Raw Terracotta Clay | Dimensions: 120cm x 50cm x 50cm | Artist: Radhika Sen'">
+                <div class="aspect-square bg-stone-800 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1533158326339-7f3cf2404354?auto=format&fit=crop&w=600&q=80" alt="Equilibrium" loading="lazy" class="w-full h-full object-cover group-hover:scale-102 transition duration-500">
+                </div>
+                <div class="p-5">
+                    <span class="text-[10px] uppercase tracking-widest text-amber-500 font-mono">Clay Form</span>
+                    <h3 class="font-serif text-lg text-stone-100 mt-1">Ethereal Equilibrium</h3>
+                    <p class="text-xs text-stone-400 mt-1">120cm x 50cm</p>
+                  </div>
+            </div>
+
+            <div class="group cursor-pointer bg-stone-900 border border-stone-900 overflow-hidden shadow-lg rounded-xs" 
+                 @click="open = true; imgSrc = 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=600'; title = 'The Iron Meridian'; meta = 'Material: Cast Bronze & Smelted Iron | Dimensions: 210cm x 110cm x 90cm | Artist: K. Vamsidhar'">
+                <div class="aspect-square bg-stone-800 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=600" alt="Meridian" loading="lazy" class="w-full h-full object-cover group-hover:scale-102 transition duration-500">
+                </div>
+                <div class="p-5">
+                    <span class="text-[10px] uppercase tracking-widest text-amber-500 font-mono">Bronze Matrix</span>
+                    <h3 class="font-serif text-lg text-stone-100 mt-1">The Iron Meridian</h3>
+                    <p class="text-xs text-stone-400 mt-1">210cm x 110cm</p>
+                  </div>
+            </div>
+
+            <div class="group cursor-pointer bg-stone-900 border border-stone-900 overflow-hidden shadow-lg rounded-xs" 
+                 @click="open = true; imgSrc = 'https://images.unsplash.com/photo-1580136579312-94651dfd596d?auto=format&fit=crop&w=800&q=80'; title = 'Gaze of the Antiquity'; meta = 'Material: Greek Thassos White Marble | Dimensions: 75cm x 40cm | Artist: Marcus Vance'">
+                <div class="aspect-square bg-stone-800 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1580136579312-94651dfd596d?auto=format&fit=crop&w=600&q=80" alt="Antiquity" loading="lazy" class="w-full h-full object-cover group-hover:scale-102 transition duration-500">
+                </div>
+                <div class="p-5">
+                    <span class="text-[10px] uppercase tracking-widest text-amber-500 font-mono">Fine Alabaster</span>
+                    <h3 class="font-serif text-lg text-stone-100 mt-1">Gaze of the Antiquity</h3>
+                    <p class="text-xs text-stone-400 mt-1">75cm x 40cm</p>
+                </div>
+            </div>
+
+            <div class="group cursor-pointer bg-stone-900 border border-stone-900 overflow-hidden shadow-lg rounded-xs" 
+                 @click="open = true; imgSrc = 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80'; title = 'Geometric Monolith'; meta = 'Material: Polymer Concrete & White Plaster Accent | Dimensions: 300cm x 150cm | Artist: Radhika Sen'">
+                <div class="aspect-square bg-stone-800 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="Monolith" loading="lazy" class="w-full h-full object-cover group-hover:scale-102 transition duration-500">
+                </div>
+                <div class="p-5">
+                    <span class="text-[10px] uppercase tracking-widest text-amber-500 font-mono">Abstract Composite</span>
+                    <h3 class="font-serif text-lg text-stone-100 mt-1">Geometric Monolith</h3>
+                    <p class="text-xs text-stone-400 mt-1">300cm x 150cm</p>
+                  </div>
+            </div>
+
+            <div class="group cursor-pointer bg-stone-900 border border-stone-900 overflow-hidden shadow-lg rounded-xs" 
+                 @click="open = true; imgSrc = 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80'; title = 'Anatomy of Silhouette'; meta = 'Material: Smelted Basalt Dark Stone | Dimensions: 160cm x 70cm | Artist: Marcus Vance'">
+                <div class="aspect-square bg-stone-800 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80" alt="Silhouette" loading="lazy" class="w-full h-full object-cover group-hover:scale-102 transition duration-500">
+                </div>
+                <div class="p-5">
+                    <span class="text-[10px] uppercase tracking-widest text-amber-500 font-mono">Dark Basalt</span>
+                    <h3 class="font-serif text-lg text-stone-100 mt-1">Anatomy of Silhouette</h3>
+                    <p class="text-xs text-stone-400 mt-1">160cm x 70cm</p>
+                    </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div x-show="open" x-transition class="fixed inset-0 bg-stone-950/95 z-50 flex flex-col items-center justify-center p-4" @click="open = false" style="display: none;">
+        <button class="absolute top-6 right-6 text-stone-400 hover:text-white text-xs tracking-widest uppercase cursor-pointer bg-stone-900 px-4 py-2 border border-stone-800">✕ Close</button>
+        <img :src="imgSrc" class="max-h-[70vh] max-w-full object-contain border border-stone-800 shadow-2xl rounded-xs">
+        <h4 x-text="title" class="mt-6 text-xl font-serif text-amber-500"></h4>
+        <p x-text="meta" class="mt-2 text-xs tracking-wider text-stone-400 text-center"></p>
+    </div>
+
+    <footer class="border-t border-stone-900 bg-stone-950 py-8 text-center text-xs text-stone-600 tracking-wider">
+        <p>&copy; 2026 Neocraft Design Studio. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

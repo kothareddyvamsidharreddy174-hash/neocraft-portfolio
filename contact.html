@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commission Framework | Neocraft</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-stone-950 text-stone-100 font-sans">
+
+    <nav class="border-b border-stone-900 bg-stone-950/80 backdrop-blur-md sticky top-0 z-50 px-8 py-5 flex justify-between items-center">
+        <a href="index.html" class="text-xl font-bold tracking-widest text-amber-500 font-serif">NEOCRAFT</a>
+        <div class="space-x-6 text-xs tracking-widest uppercase font-medium">
+            <a href="index.html" class="text-stone-400 hover:text-amber-400">Home</a>
+            <a href="portfolio.html" class="text-stone-400 hover:text-amber-400">Portfolio</a>
+            <a href="about.html" class="text-stone-400 hover:text-amber-400">Artists</a>
+            <a href="contact.html" class="text-amber-500">Inquiry</a>
+        </div>
+    </nav>
+
+    <div class="max-w-3xl mx-auto px-6 py-16">
+        <h2 class="text-4xl font-light font-serif mb-2">Commission Project Brief</h2>
+        <p class="text-stone-400 text-sm mb-12">Submit your parameters to configure your custom installation project endpoint.</p>
+
+        <form action="https://formspree.io/f/xaqgjwkb" method="POST" class="space-y-6 bg-stone-900 p-8 border border-stone-800 shadow-xl rounded-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs uppercase font-mono tracking-wider text-stone-400 mb-2">Full Name</label>
+                    <input type="text" name="name" required class="w-full bg-stone-950 border border-stone-800 p-3 text-stone-100 focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase font-mono tracking-wider text-stone-400 mb-2">Email Address</label>
+                    <input type="email" name="email" required class="w-full bg-stone-950 border border-stone-800 p-3 text-stone-100 focus:outline-none focus:border-amber-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-xs uppercase font-mono tracking-wider text-stone-400 mb-2">Medium Preference</label>
+                    <select name="material" class="w-full bg-stone-950 border border-stone-800 p-3 text-stone-100 focus:outline-none focus:border-amber-500">
+                        <option>Chiseled Marble</option>
+                        <option>Bronze Matrix</option>
+                        <option>Terracotta Clay</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase font-mono tracking-wider text-stone-400 mb-2">Target Budget Range</label>
+                    <input type="text" name="budget" placeholder="e.g., 5,00,000 INR" required class="w-full bg-stone-950 border border-stone-800 p-3 text-stone-100 focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase font-mono tracking-wider text-stone-400 mb-2">Timeline Parameters</label>
+                    <input type="text" name="timeline" placeholder="e.g., 3 Months" required class="w-full bg-stone-950 border border-stone-800 p-3 text-stone-100 focus:outline-none focus:border-amber-500">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs uppercase font-mono tracking-wider text-stone-400 mb-2">Spatial Scope Brief</label>
+                <textarea name="message" rows="5" placeholder="Specify project installation footprint dimensions..." required class="w-full bg-stone-950 border border-stone-800 p-3 text-stone-100 focus:outline-none focus:border-amber-500"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold py-4 tracking-widest uppercase text-xs rounded-2xs">Transmit Commission Parameters</button>
+        </form>
+    </div>
+</body>
+</html>
